@@ -163,6 +163,8 @@ header {
 .quick-card:hover { transform: translateY(-2px); border-color: var(--primary); }
 .quick-card.mission { background: var(--primary); color: #fff; border-color: var(--primary); }
 .quick-card.mission .quick-tag { background: #fff; color: var(--primary); }
+.quick-symbol { font-family: ui-monospace, Menlo, monospace; font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+.quick-card.mission .quick-symbol { color: #FFD43B; }
 
 /* Quests */
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin: 2.5rem 0 1rem; }
@@ -235,7 +237,8 @@ header {
   border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow);
 }
 .code-block {
-  background: var(--dark); color: #E2E8F0; border-radius: 0.85rem;
+  background: var(--dark); color: #E2E8F0; border-radius: 0.35rem;
+  border-left: 3px solid var(--primary); box-shadow: none;
   padding: 1rem 1.25rem; font-family: ui-monospace, Menlo, monospace;
   font-size: 0.95rem; line-height: 1.6; overflow-x: auto; margin: 1rem 0;
 }
@@ -468,8 +471,8 @@ kbd {
     </div>
     <div class="header-stats">
       <span class="stat-pill">🔥 <b id="head-streak">0</b>日</span>
-      <span class="stat-pill">⚡ Lv.<b id="head-level">1</b></span>
-      <span class="stat-pill">⭐ <b id="head-xp">0</b> XP</span>
+      <span class="stat-pill">Lv.<b id="head-level">1</b></span>
+      <span class="stat-pill"><b id="head-xp">0</b> XP</span>
       <button onclick="startMission()" class="btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem">
         学習開始
       </button>
@@ -489,7 +492,7 @@ kbd {
     <section class="hero-grid">
       <div class="hero-main">
         <div>
-          <span class="hero-tag">⚡ 登録不要 ・ 1日5分 ・ スマホ / PC両対応</span>
+          <span class="hero-tag">&gt;_ 登録不要 ・ 1日5分 ・ スマホ / PC両対応</span>
           <h1 class="hero-title">Pythonを<br>「読める」から<br><span>「書ける」へ。</span></h1>
           <p class="hero-desc">
             4択 → 穴埋め → タイピングの3段階で、意味を理解してから手を動かす。
@@ -515,7 +518,7 @@ kbd {
         <div>
           <div class="trial-header">
             <h3 style="font-weight:900;display:flex;align-items:center;gap:0.4rem">
-              ⏱️ 30秒体験 — 登録なしで1問
+              &gt;_ 30秒体験 — 登録なしで1問
             </h3>
             <span class="trial-badge">お試し</span>
           </div>
@@ -550,21 +553,21 @@ kbd {
     <!-- QUICK ACTIONS -->
     <section class="quick-grid">
       <button onclick="startMission()" class="quick-card mission">
-        <span style="font-size:1.5rem">🎯</span>
+        <span class="quick-symbol" aria-hidden="true">&gt;_</span>
         <h3 style="font-size:1.1rem;font-weight:900;margin-top:0.35rem">今日の5分ミッション</h3>
         <p style="font-size:0.85rem;opacity:0.9;margin-top:0.25rem">「何を勉強する？」を考えなくてOK。次の未クリア章へ直行。</p>
         <span class="quick-tag" style="display:inline-block;padding:0.2rem 0.6rem;border-radius:9999px;font-size:0.75rem;font-weight:800;margin-top:0.75rem">8問 / 約5〜8分 / +150XP〜</span>
       </button>
 
       <button onclick="startReview()" class="quick-card">
-        <span style="font-size:1.5rem">🔁</span>
+        <span class="quick-symbol" aria-hidden="true">#</span>
         <h3 style="font-size:1.1rem;font-weight:900;margin-top:0.35rem">間違えた問題を復習</h3>
         <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem">苦手だけをもう一度。正解するまでリストに残る忘却対策サイクル。</p>
         <span id="review-count-badge" style="display:inline-block;background:#FEF3C7;color:#B45309;padding:0.2rem 0.6rem;border-radius:9999px;font-size:0.75rem;font-weight:800;margin-top:0.75rem">0問 待ち</span>
       </button>
 
       <div class="quick-card" style="cursor:default">
-        <span style="font-size:1.5rem">📅</span>
+        <span class="quick-symbol" aria-hidden="true">{ }</span>
         <h3 style="font-size:1.1rem;font-weight:900;margin-top:0.35rem">14日カレンダー</h3>
         <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem">学習した日に印がつきます。連続記録を伸ばそう。</p>
         <div id="calendar-dots" style="display:flex;gap:0.3rem;margin-top:0.75rem;flex-wrap:wrap"></div>
@@ -575,7 +578,7 @@ kbd {
     <section class="dashboard-card reveal" aria-label="学習の進捗">
       <div class="dashboard-head">
         <div>
-          <h2 style="font-size:1.15rem;font-weight:900">📊 あなたの進捗</h2>
+          <h2 style="font-size:1.15rem;font-weight:900">あなたの進捗</h2>
           <p style="font-size:0.82rem;color:var(--text-muted)">全クエストのクリア状況と、正答率・復習の残りが一目で分かります。</p>
         </div>
         <div style="text-align:right">
@@ -597,13 +600,12 @@ kbd {
     <section id="quests">
       <div class="section-head">
         <div>
-          <h2 class="section-title" id="quests-title">🗺️ クエストマップ — 全18章 144問</h2>
+          <h2 class="section-title" id="quests-title"># クエストマップ — 全18章 144問</h2>
           <p class="section-sub" id="quests-sub">前の章をクリアすると次が解放されます。全18章、順番に進められます。難易度 ★ が上がるほど応用度アップ。</p>
         </div>
       </div>
       <div class="quest-toolbar">
         <label class="quest-search">
-          <span aria-hidden="true">🔍</span>
           <input type="search" id="quest-search" placeholder="章のタイトル・スキルで検索（例：リスト、関数、while）" oninput="onQuestSearch(this.value)" aria-label="クエストを検索">
         </label>
         <div class="filter-chips" role="group" aria-label="クエストの絞り込み">
@@ -621,7 +623,7 @@ kbd {
       <div class="ai-grid">
         <div>
           <div style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.1);padding:0.25rem 0.65rem;border-radius:9999px;font-size:0.75rem;font-weight:800;color:#FFD43B">
-            🤖 ChatGPT・Claudeのコードを分解
+            { } ChatGPT・Claudeのコードを分解
           </div>
           <h2 style="font-size:1.75rem;font-weight:900;margin:0.75rem 0 0.5rem">AIコード解体モード</h2>
           <p style="color:#CBD5E1;font-size:0.9rem;line-height:1.7">
@@ -1311,7 +1313,7 @@ function renderQuests() {
   container.innerHTML = "";
 
   const heading = document.getElementById("quests-title");
-  if (heading) heading.textContent = `🗺️ クエストマップ — 全${QUESTS.length}章 ${totalQuestions()}問`;
+  if (heading) heading.textContent = `# クエストマップ — 全${QUESTS.length}章 ${totalQuestions()}問`;
   const nextId = nextQuestId();
 
   const visible = QUESTS.filter(q => {
@@ -1341,20 +1343,20 @@ function renderQuests() {
 
     const card = document.createElement("article");
     card.className = `quest-card reveal visible ${sequentiallyLocked ? 'locked' : ''} ${isDone ? 'is-done' : ''} ${isNext ? 'is-next' : ''}`;
-    card.style.borderTopColor = q.color || "var(--primary)";
+    card.style.borderTopColor = isDone ? "#FFD43B" : "var(--primary)";
 
     let statusBadge = "";
     if (isDone) statusBadge = `<span style="background:#10B981;color:#fff;padding:0.2rem 0.5rem;border-radius:9999px;font-size:0.7rem;font-weight:800">✓ クリア済</span>`;
-    else if (!isUnlocked) statusBadge = `<span style="color:#94A3B8;font-size:0.75rem;font-weight:700">🔒 前の章で解放</span>`;
+    else if (!isUnlocked) statusBadge = `<span style="color:#94A3B8;font-size:0.75rem;font-weight:700">前の章で解放</span>`;
     else statusBadge = `<span style="background:#CCFBF1;color:#0F766E;padding:0.2rem 0.5rem;border-radius:9999px;font-size:0.7rem;font-weight:800">挑戦できます</span>`;
 
     const skills = (q.skills || []).slice(0, 4).map(s => `<span class="skill-chip">${escapeHtml(s)}</span>`).join("");
-    const btnLabel = isDone ? "↻ もう一度挑戦" : isUnlocked ? "▶ この章を始める" : "🔒 前の章クリアで解放";
+    const btnLabel = isDone ? "↻ もう一度挑戦" : isUnlocked ? "▶ この章を始める" : "前の章クリアで解放";
 
     card.innerHTML = `
       ${isNext ? '<span class="next-ribbon">NEXT</span>' : ''}
       <div class="quest-top">
-        <span class="quest-badge" style="background:${q.bg};color:${q.color}">QUEST ${q.id}</span>
+        <span class="quest-badge" style="background:var(--primary-light);color:var(--primary-hover)">QUEST ${q.id}</span>
         ${statusBadge}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem">
@@ -1364,7 +1366,7 @@ function renderQuests() {
       <p class="quest-meta">${escapeHtml(q.subtitle)} ・ 約${q.minutes}分 ・ ${q.questions.length}問</p>
       <p class="quest-outcome"><b>できること:</b> ${escapeHtml(q.outcome)}</p>
       <div class="skill-chips">${skills}</div>
-      <div class="quest-footer"><span>⏱ 約${q.minutes}分</span><span>⭐ 最大 +${questXpTotal(q)} XP</span></div>
+      <div class="quest-footer"><span>約${q.minutes}分</span><span>最大 +${questXpTotal(q)} XP</span></div>
       <button class="quest-btn" ${sequentiallyLocked ? 'disabled' : ''} onclick="startQuest(${q.id})" aria-label="${escapeHtml(q.title)}を始める">
         ${btnLabel}
       </button>
